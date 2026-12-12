@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="utf-8">
+        <meta name="description" content="Envie mensagens anônimas com o Zeus e use mais de 100 comandos extras para diversas funcionalidades.">
+        <meta name="robots" content="index, follow">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" contente="black">
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+        <meta name="format-detection" content="telephone=no">
+        <meta property="og:type" content="website">
+<meta property="og:url" content="https://www.seusite.com.br/">
+<meta property="og:title" content="Anônimo - Zeus">
+<meta property="og:description" content="Descrição atrativa para quem receber o link.">
+<meta property="og:image" content="https://www.seusite.com.br/imagem-capa.jpg">
+        <title>Anônimo - Zeus</title>
+        <link rel="icon" href="img/zeus.png" type="image/png" />
+    <style>
+        
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background: #050000;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 25%,
+            rgba(190, 0, 0, 0.36) 0%,
+            rgba(110, 0, 0, 0.23) 45%,
+            transparent 78%
+        ),
+        radial-gradient(
+            ellipse at 0% 60%,
+            rgba(160, 0, 0, 0.27),
+            transparent 65%
+        ),
+        radial-gradient(
+            ellipse at 100% 75%,
+            rgba(160, 0, 0, 0.27),
+            transparent 65%
+        ),
+        linear-gradient(
+            180deg,
+            #160000,
+            #080000 55%,
+            #160000
+        );
+
+    background-repeat: no-repeat;
+    background-color: #080000;
+    background-attachment: fixed;
+}
+
+.dropdown-zeus {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 65px;
+    background: rgba(0, 0, 0, 0.97);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 15px;
+    z-index: 9999;
+    border-bottom: 1px solid rgba(255, 0, 0, 0.15);
+}
+
+
+.zeus-logo {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    padding: 3px;
+    border: 2px solid #00ff66;
+    box-shadow: 0 0 7px #00ff66,
+                0 0 14px rgba(0, 255, 102, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.zeus-logo img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.zeus-nome {
+    color: #ff3030;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-shadow: 0 0 6px rgba(255, 0, 0, 0.5);
+}
+
+
+.linha-zeus-f {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #ff2020;
+    box-shadow: 0 0 6px #ff0000,
+                0 0 12px rgba(255, 0, 0, 0.5);
+}
+
+
+
+
+.card-primeiro {
+    position: relative;
+    overflow: hidden;
+
+    margin: 85px 15px 20px;
+    padding: 25px 18px;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(150, 0, 0, 0.22),
+            transparent 75%
+        ),
+        linear-gradient(
+            145deg,
+            #240707 0%,
+            #160606 45%,
+            #090303 100%
+        );
+
+    border: 1px solid rgba(180, 25, 25, 0.45);
+    border-radius: 16px;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.6),
+        0 0 12px rgba(180, 0, 0, 0.12),
+        inset 0 0 20px rgba(120, 0, 0, 0.08);
+
+    animation: cardEntrada 0.8s ease;
+}
+
+.primeiro-1 {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    color: #ff1717;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.8;
+    letter-spacing: 0.4px;
+
+    text-shadow:
+    0 0 2px rgba(255, 0, 0, 0.35),
+    0 0 5px rgba(255, 0, 0, 0.20);
+}
+
+.card-primeiro::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 40, 40, 0.09),
+        transparent
+    );
+    transform: skewX(-20deg);
+    animation: brilhoZeus 4s infinite;
+    pointer-events: none;
+}
+
+
+@keyframes cardEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes brilhoZeus {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 150%;
+    }
+}
+.card-logo {
+    display: block;
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 20px;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    border: 2px solid #ff2525;
+
+    box-shadow:
+        0 0 6px rgba(255, 0, 0, 0.5),
+        0 0 14px rgba(255, 0, 0, 0.2);
+}
+.btn-zeus-zap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    margin: 25px 15px;
+    padding: 16px;
+
+    background: linear-gradient(
+        135deg,
+        #00c853,
+        #008f3c
+    );
+
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+
+    border: 1px solid rgba(0, 255, 100, 0.5);
+    border-radius: 30px;
+
+    box-shadow:
+        0 4px 15px rgba(0, 200, 83, 0.22);
+
+    transition: 0.3s ease;
+}
+
+.btn-zeus-zap:hover {
+    background: linear-gradient(
+        135deg,
+        #ff3030,
+        #a00000
+    );
+
+    border-color: #ff3030;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+    transform: scale(1.02);
+}
+
+.zeus-preco {
+    position: relative;
+    overflow: hidden;
+
+    margin: 30px 15px;
+    padding: 25px 20px;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(180, 0, 0, 0.25),
+            transparent 75%
+        ),
+        linear-gradient(
+            145deg,
+            #260707,
+            #130505,
+            #080303
+        );
+
+    border: 1px solid rgba(220, 30, 30, 0.45);
+    border-radius: 16px;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.5),
+        0 0 15px rgba(180, 0, 0, 0.12);
+
+    animation: precoEntrada 0.9s ease both;
+}
+
+.zeus-preco h2 {
+    text-align: center;
+    color: #ff4545;
+    font-size: 21px;
+    letter-spacing: 2px;
+    margin: 0 0 18px;
+    text-shadow: 0 0 8px rgba(255, 0, 0, 0.3);
+}
+
+.preco-valor {
+    text-align: center;
+    color: #fff;
+    font-size: 38px;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+}
+
+.preco-valor span {
+    color: #ff4545;
+    font-size: 20px;
+}
+
+.preco-legenda {
+    text-align: center;
+    color: #aaa;
+    font-size: 13px;
+}
+
+.preco-linha {
+    height: 1px;
+    margin: 20px 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #a80000,
+        transparent
+    );
+}
+
+.zeus-preco ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.zeus-preco li {
+    color: #e5dada;
+    font-size: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.zeus-preco li::first-letter {
+    color: #ff3333;
+}
+
+.preco-garantia {
+    margin-top: 20px;
+    padding: 12px;
+    text-align: center;
+    color: #ff7777;
+    font-size: 13px;
+    background: rgba(150, 0, 0, 0.12);
+    border: 1px solid rgba(180, 0, 0, 0.25);
+    border-radius: 10px;
+}
+
+@keyframes precoEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.preco-mensal {
+    text-align: center;
+    color: #ff7777;
+    font-size: 13px;
+    margin: 5px 0 12px;
+}
+.btn-termos {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 22px;
+    background: #160000;
+    color: #ff5555;
+    border: 1px solid #9b0000;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.termos-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.85);
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.termos-overlay.ativo {
+    display: flex;
+}
+
+.termos-modal {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    max-height: 80vh;
+    overflow: hidden;
+    background: linear-gradient(145deg, #240505, #080000);
+    border: 1px solid #9b1515;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 0 20px rgba(180, 0, 0, 0.2);
+    animation: termosEntrada .3s ease;
+}
+
+.termos-modal h2 {
+    color: #ff4545;
+    text-align: center;
+    font-size: 19px;
+}
+
+.termos-conteudo {
+    max-height: 55vh;
+    overflow-y: auto;
+    color: #ddd;
+    font-size: 13px;
+    line-height: 1.6;
+    padding-right: 5px;
+}
+
+.termos-conteudo h3 {
+    color: #ff5555;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.termos-conteudo p {
+    margin-top: 0;
+}
+
+.termos-fechar {
+    position: absolute;
+    top: 10px;
+    right: 13px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+}
+
+.termos-ok {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: #850000;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+@keyframes termosEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.zeus-chat-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+    background: rgba(0, 0, 0, .94);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .7s ease, visibility .7s ease;
+}
+
+.zeus-chat-overlay.ativo {
+    opacity: 1;
+    visibility: visible;
+}
+
+.zeus-chat {
+    width: 100%;
+    max-width: 390px;
+    height:  min(570px, 80vh);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #080808;
+    border: 1px solid #a50000;
+    border-radius: 17px;
+    box-shadow:
+        0 0 12px rgba(255, 0, 0, .45),
+        0 0 35px rgba(180, 0, 0, .25);
+    transform: translateY(25px) scale(.97);
+    transition: transform .7s ease;
+}
+
+.zeus-chat-overlay.ativo .zeus-chat {
+    transform: translateY(0) scale(1);
+}
+
+.zeus-chat-topo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    background: #100000;
+    border-bottom: 1px solid #690000;
+}
+
+.zeus-chat-topo img,
+.zeus-msg img {
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.zeus-chat-topo strong {
+    display: block;
+    color: #ff3333;
+    letter-spacing: 2px;
+}
+
+.zeus-chat-topo small {
+    color: #888;
+    font-size: 9px;
+}
+
+.zeus-chat-topo button {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+}
+
+.zeus-chat-mensagens {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    scrollbar-width: thin;
+    scrollbar-color: #780000 #080808;
+}
+
+.zeus-msg {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    max-width: 90%;
+    opacity: 0;
+    transform: translateY(15px);
+    animation: msgEntrada .45s ease forwards;
+}
+
+.zeus-msg.cliente {
+    align-self: flex-start;
+}
+
+.zeus-msg.zeus {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.zeus-msg img {
+    width: 30px;
+    height: 30px;
+}
+
+.zeus-msg-texto {
+    padding: 11px 13px;
+    border-radius: 12px;
+    color: #eee;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.cliente .zeus-msg-texto {
+    background: #191919;
+    border: 1px solid #333;
+    border-bottom-left-radius: 3px;
+}
+
+.zeus .zeus-msg-texto {
+    background: #280707;
+    border: 1px solid #870000;
+    border-bottom-right-radius: 3px;
+}
+
+.zeus-chat-rodape {
+    padding: 10px;
+    text-align: center;
+    color: #777;
+    font-size: 10px;
+    border-top: 1px solid #400000;
+}
+
+@keyframes msgEntrada {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.zeus-footer {
+    width: 100%;
+    margin-top: 55px;
+    padding: 30px 15px 18px;
+    box-sizing: border-box;
+    text-align: center;
+    background: #000;
+    border-top: 1px solid rgba(180, 0, 0, .5);
+    box-shadow: 0 -5px 20px rgba(120, 0, 0, .10);
+}
+
+.footer-linha {
+    width: 65px;
+    height: 3px;
+    margin: 0 auto 18px;
+    border-radius: 10px;
+    background: #a90000;
+    box-shadow: 0 0 10px rgba(255, 0, 0, .5);
+}
+
+.zeus-footer h2 {
+    color: #e52b2b;
+    font-size: 21px;
+    letter-spacing: 4px;
+    margin: 0 0 10px;
+}
+
+.zeus-footer p {
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.footer-links a {
+    color: #c94a4a;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.footer-final {
+    margin-top: 22px;
+    padding-top: 15px;
+    border-top: 1px solid #1c1c1c;
+    color: #666;
+    font-size: 11px;
+}
+
+.zeus-contato-fixo {
+    position: fixed;
+    right: 18px;
+    bottom: 22px;
+    z-index: 9998;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+
+    text-decoration: none;
+    animation: zeusFlutuar 3s ease-in-out infinite;
+}
+
+.zeus-contato-fixo img {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    object-fit: cover;
+
+    border: 2px solid #a90000;
+    box-shadow:
+        0 0 10px rgba(220, 0, 0, .5),
+        0 0 22px rgba(180, 0, 0, .25);
+}
+
+.zeus-contato-fixo span {
+    padding: 8px 12px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+
+    background: rgba(10, 10, 10, .65);
+    border: 1px solid rgba(190, 0, 0, .45);
+    border-radius: 20px;
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.zeus-contato-fixo:hover img {
+    box-shadow: 0 0 20px rgba(255, 0, 0, .7);
+    transform: scale(1.06);
+}
+
+.zeus-contato-fixo img {
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+@keyframes zeusFlutuar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+
+    </style>
+    </head>
+    <body>
+        
+<div class="zeus-chat-overlay" id="zeusChatOverlay">
+    <div class="zeus-chat">
+
+        <div class="zeus-chat-topo">
+            <img src="img/zeus.png" alt="Zeus">
+            <div>
+                <strong>ZEUS</strong>
+                <small>😈 Tenha acesso aos comandos</small>
+            </div>
+            <button onclick="fecharChatZeus()">×</button>
+        </div>
+
+        <div class="zeus-chat-mensagens" id="zeusMensagens"></div>
+
+        <div class="zeus-chat-rodape">
+            <span>Conversar com Zeus pelo whatsapp</span>
+        </div>
+
+    </div>
+</div>
+
+        <div class="dropdown-zeus">
+            <div class="zeus-logo">
+                <img src="img/zeus.png" alt="Zeus">
+                </div>
+                <span class="zeus-nome">😈· Zeus Chatbot do whatsapp</span>
+                <div class="linha-zeus-f"></div>
+                </div> 
+                <br>
+                <br>
+           <div class="card-primeiro">
+                <img src="img/zeuszap.png" class="card-logo" alt="Zeus">
+                
+        <p class="primeiro-1">
+            Zeus o chatbot que envia mensagens anônimas e possui 100 comandos de funcionalidades, com consulta de CPF em 2027.
+        </p>
+        <br>
+        <a href="https://wa.me/639272942636?text=Ol%C3%A1%2C%20Queria%20ter%20acesso%20aos%20comandos%20de%20utilidade%20e%20mandar%20mensagem%20an%C3%B4nima.%20Queria%20fazer%20o%20pagamento."
+   class="btn-zeus-zap"
+   target="_blank">
+
+    <span>😈</span>
+    Fala com o Zeus ZAP
+
+</a>
+<button class="btn-termos" onclick="abrirTermos()">
+    📜 Termos de Uso
+</button>
+<br>
+<br>
+<div class="zeus-preco">
+
+    <h2>😈 ZEUS - Anônimo</h2>
+
+    <div class="preco-valor">
+        <span>R$</span> 20,00
+    </div>
+
+    <p class="preco-legenda">Acesso aos comandos do Zeus</p>
+    <p class="preco-mensal">💳 Valor da assinatura mensal</p>
+    
+
+    <div class="preco-linha"></div>
+
+    <ul>
+        <li>✓ 100 comandos de utilidades</li>
+        <li>✓ Mensagens anônimas sem limite</li>
+        <li>✓ Consulta de cpf</li>
+        <li>✓ Consulta de número</li>
+        <li>✓ Consultas de DNS e IP</li>
+        <li>✓ Geração de Email</li>
+        <li>✓ Geração de imagem</li>
+        <li>✓ Uso de ia</li>
+        <li>✓ Consulta de procurados</li>
+        <li>✓ Consultas de informações públicas</li>
+        <li>✓ Suporte pelo WhatsApp</li>
+    </ul>
+
+    <div class="preco-garantia">
+        <span>🛡️</span>
+        Garantia de reembolso de 3 dias
+    </div>
+
+
+
+</div>
+<div class="termos-overlay" id="termosPopup">
+    <div class="termos-modal">
+        <button class="termos-fechar" onclick="fecharTermos()">×</button>
+
+        <h2>📜 TERMOS DE USO</h2>
+
+        <div class="termos-conteudo">
+            <h3>1. Utilização do Zeus</h3>
+           <p>O Zeus oferece diversos comandos e ferramentas de utilidade. Os usuários poderão enviar mensagens anônimas, realizar consultas de CPF, consultar informações sobre procurados pela Justiça e aproveitar mais de 100 comandos de utilidade, além de contar com a inteligência artificial integrada do Zeus.</p>
+
+            <h3>2. Responsabilidade do usuário</h3>
+            <p>O usuário é responsável pelas consultas e informações que solicitar, não podendo utilizar o serviço para prejudicar terceiros ou praticar atividades ilegais. Ou enviar mensagem anônima de forma ameaçado para as outras pessoas.</p>
+
+            <h3>3. Assinatura</h3>
+            <p>O acesso Premium custa R$ 20,00 por mês, conforme as condições apresentadas na contratação.</p>
+            <p>
+O valor de US$ 20 cobrado pelo acesso ao Zeus é destinado a ajudar a manter a infraestrutura e os servidores em funcionamento, cobrindo custos de hospedagem, manutenção e atualizações da plataforma. Essa contribuição é essencial para garantir a estabilidade, a disponibilidade e a continuidade dos nossos serviços. Agradecemos pela confiança e pelo apoio! 🔒⚡
+
+</p>
+            <h3>4. Reembolso</h3>
+            <p>O usuário poderá solicitar o reembolso dentro do prazo de 3 dias após o pagamento e devolvermos %50 do dinheiro.</p>
+
+            <h3>5. Disponibilidade</h3>
+            
+            <p>O serviço depende de sistemas externos e pode apresentar instabilidades ou interrupções.</p>
+
+            <h3>6. Aceitação</h3>
+            <p>Ao contratar e utilizar o Zeus, o usuário declara que leu e concorda com estes termos.</p>
+        </div>
+
+        <button class="termos-ok" onclick="fecharTermos()">
+            Ok
+        </button>
+    </div>
+</div>
+
+<footer class="zeus-footer">
+    <div class="footer-linha"></div>
+
+    <h2>😈 ZEUS</h2>
+
+    <p>Ferramentas e comandos de utilidade em um só lugar.</p>
+
+    
+    <div class="footer-final">
+        © 2027 ZEUS. Todos os direitos reservados.
+    </div>
+</footer>
+
+<a href="https://wa.me/639272942636?text=Ol%C3%A1%2C%20Queria%20ter%20acesso%20aos%20comandos%20de%20utilidade%20e%20mandar%20mensagem%20an%C3%B4nima.%20Queria%20fazer%20o%20pagamento" 
+   class="zeus-contato-fixo" 
+   target="_blank" 
+   rel="noopener noreferrer">
+
+    <img src="img/bebe.png" alt="Fale com Zeus">
+
+    <span>Fale com Zeus no ZAP</span>
+
+</a>
+
+<script>
+const conversaZeus = [
+{
+    tipo: "cliente",
+    mensagem: "Zeus, mas como vocês tratam a segurança e a privacidade dos usuários?",
+    imagem: "img/linda.png"
+},
+    {
+        tipo: "zeus",
+        mensagem: "A prioridade é oferecer segurança e preservar a privacidade de quem utiliza a plataforma.\n\n⚠️ O usuário é responsável pelo uso que faz dos recursos disponibilizados pelo Zeus.",
+        imagem: "img/zeuszap.png"
+    },
+    {
+        tipo: "cliente",
+        mensagem: "Ele além de mandar mensagem anônima vocês também dão os 100 comandos de utilidade, certo?",
+        imagem: "img/linda.png"
+    },
+    {
+        tipo: "zeus",
+        mensagem: "😈 Sim! Além do recurso de envio de mensagens anônimas, o Zeus disponibiliza mais de 100 comandos de utilidade e uma inteligência artificial integrad
