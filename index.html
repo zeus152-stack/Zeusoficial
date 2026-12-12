@@ -13,7 +13,7 @@
         <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.seusite.com.br/">
 <meta property="og:title" content="Anônimo - Zeus">
-<meta property="og:description" content="Descrição atrativa para quem receber o link.">
+<meta property="og:description" content="Envie mensagens anônimas com o Zeus e use mais de 100 comandos extras para diversas funcionalidades.">
 <meta property="og:image" content="https://www.seusite.com.br/imagem-capa.jpg">
         <title>Anônimo - Zeus</title>
         <link rel="icon" href="img/zeus.png" type="image/png" />
@@ -900,4 +900,78 @@ const conversaZeus = [
     },
     {
         tipo: "zeus",
-        mensagem: "😈 Sim! Além do recurso de envio de mensagens anônimas, o Zeus disponibiliza mais de 100 comandos de utilidade e uma inteligência artificial integrad
+        mensagem: "😈 Sim! Além do recurso de envio de mensagens anônimas, o Zeus disponibiliza mais de 100 comandos de utilidade, certo?",
+        imagem: "img/linda.png"
+    },
+    {
+        tipo: "zeus",
+        mensagem: "😈 Sim! Além do recurso de envio de mensagens anônimas, o Zeus disponibiliza mais de 100 comandos de utilidade e uma inteligência artificial integrada à plataforma.\n\n⚡ Tudo isso em um só lugar, com praticidade, tecnologia e diversas ferramentas para facilitar o seu dia a dia!\n\n🔥 ZEUS — Muito mais que um bot!",
+        imagem: "img/zeuszap.png"
+    },
+    {
+        tipo: "cliente",
+        mensagem: "Certo, vou querer o Zeus, mas é confiável esse serviço mesmo?",
+        imagem: "img/linda.png"
+    },
+    {
+        tipo: "zeus",
+        mensagem: "📲 É simples! Basta entrar em contato conosco pelo WhatsApp e conhecer nossos serviços! 🔥\n\n🛡️ Trabalhamos para oferecer um serviço confiável e transparente. Caso você desista de utilizar o Zeus, oferecemos a possibilidade de reembolso dentro do prazo de até 3 dias após a contratação, com devolução de 50% do valor pago.\n\n😈 ZEUS — Tecnologia, confiança e compromisso com nossos clientes!",
+        imagem: "img/zeuszap.png"
+    }
+];
+
+const overlayZeus = document.getElementById("zeusChatOverlay");
+const mensagensZeus = document.getElementById("zeusMensagens");
+
+function abrirChatZeus() {
+    if (!overlayZeus || !mensagensZeus) return;
+
+    overlayZeus.classList.add("ativo");
+
+    mensagensZeus.innerHTML = "";
+
+    conversaZeus.forEach((item, indice) => {
+        setTimeout(() => {
+            if (!overlayZeus.classList.contains("ativo")) return;
+
+            const mensagem = document.createElement("div");
+            mensagem.className = "zeus-msg " + item.tipo;
+
+            const foto = document.createElement("img");
+            foto.src = item.imagem;
+            foto.alt = item.tipo === "zeus" ? "Zeus" : "Cliente";
+
+            const texto = document.createElement("div");
+            texto.className = "zeus-msg-texto";
+            texto.textContent = item.mensagem;
+
+            mensagem.appendChild(foto);
+            mensagem.appendChild(texto);
+
+            mensagensZeus.appendChild(mensagem);
+
+            mensagensZeus.scrollTo({
+                top: mensagensZeus.scrollHeight,
+                behavior: "smooth"
+            });
+
+        }, indice * 1300);
+    });
+}
+
+function fecharChatZeus() {
+    overlayZeus.classList.remove("ativo");
+}
+
+setTimeout(abrirChatZeus, 3000);
+function abrirTermos() {
+    document.getElementById("termosPopup").classList.add("ativo");
+}
+
+function fecharTermos() {
+    document.getElementById("termosPopup").classList.remove("ativo");
+}
+</script>
+
+    </body>
+</html>
