@@ -729,7 +729,33 @@ body {
         transform: translateY(-5px);
     }
 }
+.Samuka {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 25px auto;
+}
 
+.Samuka img {
+    width: 90%;
+    max-width: 350px;
+    border-radius: 15px;
+    border: 2px solid #ff0000;
+    box-shadow:
+        0 0 10px #ff0000,
+        0 0 25px #ff0000,
+        0 0 50px rgba(255, 0, 0, 0.8);
+    animation: zeusGlow 2s infinite alternate;
+}
+
+@keyframes zeusGlow {
+    from {
+        box-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+    }
+    to {
+        box-shadow: 0 0 20px #ff0000, 0 0 45px #ff0000, 0 0 65px #8b0000;
+    }
+}
 
     </style>
     </head>
@@ -785,6 +811,14 @@ body {
 </button>
 <br>
 <br>
+<div class="Samuka">
+    <img src="banner.jpg" alt="ZEUS Chatbot">
+</div>
+
+<br>
+<br>
+
+
 <div class="zeus-preco">
 
     <h2>😈 ZEUS - Anônimo</h2>
@@ -896,11 +930,6 @@ const conversaZeus = [
     {
         tipo: "cliente",
         mensagem: "Ele além de mandar mensagem anônima vocês também dão os 100 comandos de utilidade, certo?",
-        imagem: "img/linda.png"
-    },
-    {
-        tipo: "zeus",
-        mensagem: "😈 Sim! Além do recurso de envio de mensagens anônimas, o Zeus disponibiliza mais de 100 comandos de utilidade, certo?",
         imagem: "img/linda.png"
     },
     {
